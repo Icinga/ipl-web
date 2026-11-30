@@ -19,14 +19,9 @@ export default {
         "no-descending-specificity": null,
         "no-duplicate-selectors": null,
 
-        // https://github.com/stylelint-less/stylelint-less/issues/104
-        "declaration-property-value-no-unknown": [
-            true,
-            {
-                "ignoreProperties": {
-                    "/.+/": ["/[+\\-*/]/"],
-                },
-            }
-        ],
+        // stylelint-config-recommended-less doesn't disable this new v18 rule yet, but it
+        // can't handle LESS operations (`1 - @var * 2`) or escapes (`~"calc(…)"`).
+        // See https://github.com/stylelint-less/stylelint-less/issues/159
+        "value-no-invalid": null,
     }
 };
